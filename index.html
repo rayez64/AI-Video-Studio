@@ -118,5 +118,33 @@ function playFullVideo() {
   video.play();
 }
 </script>
+<h2>📥 Download Your Video</h2>
+
+<button onclick="downloadOriginalVideo()">
+  Download Original Video
+</button>
+
+<p id="downloadStatus"></p>
+
+<script>
+function downloadOriginalVideo() {
+  const video = document.getElementById("videoPlayer");
+  const status = document.getElementById("downloadStatus");
+
+  if (!video.src) {
+    status.textContent = "Please upload a video first.";
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = video.src;
+  link.download = "my-video.mp4";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  status.textContent = "Download started!";
+}
+</script>
 </body>
 </html>
