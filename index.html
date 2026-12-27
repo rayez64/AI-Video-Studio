@@ -22,5 +22,42 @@
   <button onclick="alert('Your video project is ready!')">
     Start creating
   </button>
+<h2>🎬 Upload Your Video</h2>
+
+<input
+  type="file"
+  id="videoUpload"
+  accept="video/*"
+  onchange="previewVideo(event)"
+>
+
+<br><br>
+
+<video
+  id="videoPlayer"
+  controls
+  width="100%"
+  style="max-width:700px; background:#000; display:none;"
+></video>
+
+<p id="videoInfo"></p>
+
+<script>
+function previewVideo(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const player = document.getElementById("videoPlayer");
+  const info = document.getElementById("videoInfo");
+
+  player.src = URL.createObjectURL(file);
+  player.style.display = "block";
+
+  info.textContent =
+    "Video: " + file.name +
+    " | Size: " + (file.size / 1024 / 1024).toFixed(2) + " MB";
+}
+</script>
 </body>
 </html>
